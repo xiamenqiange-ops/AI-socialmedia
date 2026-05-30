@@ -233,14 +233,16 @@ function findExistingPost(
   return undefined;
 }
 
-function inTransaction<T>(db: AppDatabase, callback: () => T): T {
-  db.exec("begin immediate");
+export function inTransaction<T>(db: AppDatabase, callback: () => T): T {
+  const savepoint = `sp_${crypto.randomUUID().replaceAll("-", "")}`;
+  db.exec(`savepoint ${savepoint}`);
   try {
     const result = callback();
-    db.exec("commit");
+    db.exec(`release savepoint ${savepoint}`);
     return result;
   } catch (error) {
-    db.exec("rollback");
+    db.exec(`rollback to savepoint ${savepoint}`);
+    db.exec(`release savepoint ${savepoint}`);
     throw error;
   }
 }
