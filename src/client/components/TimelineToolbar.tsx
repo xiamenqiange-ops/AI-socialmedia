@@ -40,7 +40,7 @@ export function TimelineToolbar({
 
       <label className="field sort-field">
         <span>Sort</span>
-        <select aria-label="Sort" value={sort} onChange={(event) => onSortChange(event.target.value as SortOrder)}>
+        <select aria-label="Sort order" value={sort} onChange={(event) => onSortChange(event.target.value as SortOrder)}>
           <option value="newest">Newest first</option>
           <option value="oldest">Oldest first</option>
         </select>
@@ -48,7 +48,7 @@ export function TimelineToolbar({
 
       <button className="button primary" type="button" onClick={onRefresh} disabled={isRefreshing}>
         <RefreshCw aria-hidden="true" size={17} />
-        {isRefreshing ? "Updating" : "Update"}
+        {isRefreshing ? "Updating" : "Update now"}
       </button>
 
       <div className="export-actions" aria-label="Export timeline">
