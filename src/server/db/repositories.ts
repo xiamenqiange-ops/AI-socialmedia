@@ -226,7 +226,7 @@ function findExistingPost(
   }
   if (canonicalUrl) {
     const row = db
-      .prepare("select id from posts where platform = ? and canonical_url = ? and source_post_id is null")
+      .prepare("select id from posts where platform = ? and canonical_url = ?")
       .get(platform, canonicalUrl);
     if (row) return row as { id: string };
   }

@@ -161,7 +161,7 @@ describe("repositories", () => {
     });
   });
 
-  it("does not dedupe by canonical url when source post id is present", () => {
+  it("dedupes by canonical url even when source post ids differ", () => {
     seedDefaultAccounts(db);
     const account = listAccounts(db)[0];
 
@@ -193,11 +193,17 @@ describe("repositories", () => {
       media: []
     });
 
-    expect(second.inserted).toBe(true);
-    expect(listPosts(db, { platform: "all", query: "", sort: "newest" })).toHaveLength(2);
+    const posts = listPosts(db, { platform: "all", query: "", sort: "newest" });
+    expect(second.inserted).toBe(false);
+    expect(posts).toHaveLength(1);
+    expect(posts[0]).toMatchObject({
+      id: second.id,
+      sourcePostId: "source-2",
+      text: "Second source"
+    });
   });
 
-  it("does not dedupe source-id-less posts against canonical urls with source post ids", () => {
+  it("dedupes source-id-less posts against canonical urls with source post ids", () => {
     seedDefaultAccounts(db);
     const account = listAccounts(db)[0];
 
@@ -228,8 +234,14 @@ describe("repositories", () => {
       media: []
     });
 
-    expect(second.inserted).toBe(true);
-    expect(listPosts(db, { platform: "all", query: "", sort: "newest" })).toHaveLength(2);
+    const posts = listPosts(db, { platform: "all", query: "", sort: "newest" });
+    expect(second.inserted).toBe(false);
+    expect(posts).toHaveLength(1);
+    expect(posts[0]).toMatchObject({
+      id: second.id,
+      sourcePostId: undefined,
+      text: "No source id"
+    });
   });
 
   it("gets posts by id with camelCase fields", () => {

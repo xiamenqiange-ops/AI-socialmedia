@@ -55,7 +55,7 @@ export function ensureSchema(db: AppDatabase): void {
 
     create unique index if not exists posts_canonical_url_unique
       on posts(platform, canonical_url)
-      where source_post_id is null and canonical_url is not null;
+      where canonical_url is not null;
 
     create table if not exists post_media (
       id text primary key,

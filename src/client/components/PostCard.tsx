@@ -31,6 +31,9 @@ export function PostCard({ post, account, onOpen }: PostCardProps) {
         <p className="post-card__text">{post.text}</p>
 
         <div className="post-card__signals" aria-label="Post context">
+          <span title="Collected">
+            Collected {formatDateTime(post.collectedAt)}
+          </span>
           {post.quoteText || post.quoteUrl ? (
             <span title="Quote">
               <MessageSquareQuote aria-hidden="true" size={15} />

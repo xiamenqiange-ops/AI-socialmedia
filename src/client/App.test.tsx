@@ -173,7 +173,9 @@ describe("App", () => {
 
     const cards = screen.getAllByRole("article");
     expect(within(cards[0]).getByText("A-share trading opened with semiconductors leading the tape.")).toBeInTheDocument();
+    expect(within(cards[0]).getByText(/Collected May 30 2026, 02:20/)).toBeInTheDocument();
     expect(within(cards[1]).getByText("The committee published a fresh consultation schedule.")).toBeInTheDocument();
+    expect(within(cards[1]).getByText(/Collected May 29 2026, 12:05/)).toBeInTheDocument();
     expect(screen.getByLabelText("Platform")).toHaveValue("all");
     expect(screen.getByLabelText("Account")).toHaveValue("");
   });
